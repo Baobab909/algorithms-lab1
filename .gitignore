@@ -1,0 +1,16 @@
+.idea/
+cmake-build-*/
+.DS_Store
+
+/old
+/new
+/old_debug
+/new_debug
+/old_prof
+/new_prof
+/gmon.out
+/generate.cpp
+
+/tests/test_*.txt
+/results/old_[0-9]*.txt
+/results/new_[0-9]*.txt

@@ -1,0 +1,224 @@
+--------------------------------------------------------------------------------
+Command:            ./old
+Massif arguments:   --massif-out-file=results/old_massif.out
+ms_print arguments: results/old_massif.out
+--------------------------------------------------------------------------------
+
+
+    MB
+8.580^                                                     #                  
+     |                                :::::::::::::::::::::#                  
+     |                              :::                    #:                 
+     |                            ::: :                    #::                
+     |                          ::: : :                    #:::@              
+     |                        ::::: : :                    #:::@              
+     |                       :::::: : :                    #:::@::            
+     |                     :::::::: : :                    #:::@::            
+     |                   ::: :::::: : :                    #:::@:::           
+     |                 @:::: :::::: : :                    #:::@::::          
+     |                :@:::: :::::: : :                    #:::@::::::        
+     |              :::@:::: :::::: : :                    #:::@::::: :       
+     |            :::::@:::: :::::: : :                    #:::@::::: :       
+     |          @:: :::@:::: :::::: : :                    #:::@::::: ::      
+     |         :@:: :::@:::: :::::: : :                    #:::@::::: :::     
+     |       :::@:: :::@:::: :::::: : :                    #:::@::::: :::::   
+     |      ::::@:: :::@:::: :::::: : :                    #:::@::::: ::::    
+     |    @:::::@:: :::@:::: :::::: : :                    #:::@::::: :::: @  
+     |  ::@:::::@:: :::@:::: :::::: : :                    #:::@::::: :::: @: 
+     | :::@:::::@:: :::@:::: :::::: : :                    #:::@::::: :::: @::
+   0 +----------------------------------------------------------------------->Mi
+     0                                                                   752.2
+
+Number of snapshots: 54
+ Detailed snapshots: [5, 11, 17, 33 (peak), 37, 49]
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+  0              0                0                0             0            0
+  1      8,687,941          411,032          372,000        39,032            0
+  2     19,494,094          710,584          617,088        93,496            0
+  3     30,388,988        1,003,536          856,776       146,760            0
+  4     42,254,832        1,313,648        1,110,504       203,144            0
+  5     49,809,148        1,508,216        1,269,696       238,520            0
+84.19% (1,269,696B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->71.15% (1,073,088B) 0x10B49F: insertNode(Node*&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) (in /lab1/old)
+| ->71.15% (1,073,088B) 0x10A1A3: main (in /lab1/old)
+|   
+->06.52% (98,304B) 0x49D7ECB: std::basic_filebuf<wchar_t, std::char_traits<wchar_t> >::_M_allocate_internal_buffer() (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+| ->06.52% (98,304B) 0x49D43C3: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+|   ->02.17% (32,768B) 0x49704A7: std::ios_base::sync_with_stdio(bool) (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+|   | ->02.17% (32,768B) 0x109E9F: main (in /lab1/old)
+|   |   
+|   ->02.17% (32,768B) 0x49704BF: std::ios_base::sync_with_stdio(bool) (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+|   | ->02.17% (32,768B) 0x109E9F: main (in /lab1/old)
+|   |   
+|   ->02.17% (32,768B) 0x49704D7: std::ios_base::sync_with_stdio(bool) (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+|     ->02.17% (32,768B) 0x109E9F: main (in /lab1/old)
+|       
+->04.89% (73,728B) 0x4955863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+| ->04.89% (73,728B) 0x4004B13: call_init (dl-init.c:74)
+|   ->04.89% (73,728B) 0x4004B13: call_init (dl-init.c:26)
+|     ->04.89% (73,728B) 0x4004C23: _dl_init (dl-init.c:121)
+|       ->04.89% (73,728B) 0x401AA77: (below main) (dl-start.S:46)
+|         
+->01.63% (24,576B) 0x49D625B: std::basic_filebuf<char, std::char_traits<char> >::_M_allocate_internal_buffer() (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  ->01.63% (24,576B) 0x49D4183: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+    ->01.63% (24,576B) in 3 places, all below massif's threshold (1.00%)
+      
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+  6     60,548,602        1,782,072        1,493,760       288,312            0
+  7     73,001,818        2,097,024        1,751,448       345,576            0
+  8     81,216,110        2,303,472        1,920,360       383,112            0
+  9     94,904,925        2,645,000        2,199,792       445,208            0
+ 10    102,208,926        2,826,456        2,348,256       478,200            0
+ 11    115,891,094        3,164,552        2,624,880       539,672            0
+82.95% (2,624,880B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->76.73% (2,428,272B) 0x10B49F: insertNode(Node*&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) (in /lab1/old)
+| ->76.73% (2,428,272B) 0x10A1A3: main (in /lab1/old)
+|   
+->03.11% (98,304B) 0x49D7ECB: std::basic_filebuf<wchar_t, std::char_traits<wchar_t> >::_M_allocate_internal_buffer() (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+| ->03.11% (98,304B) 0x49D43C3: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+|   ->01.04% (32,768B) 0x49704A7: std::ios_base::sync_with_stdio(bool) (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+|   | ->01.04% (32,768B) 0x109E9F: main (in /lab1/old)
+|   |   
+|   ->01.04% (32,768B) 0x49704BF: std::ios_base::sync_with_stdio(bool) (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+|   | ->01.04% (32,768B) 0x109E9F: main (in /lab1/old)
+|   |   
+|   ->01.04% (32,768B) 0x49704D7: std::ios_base::sync_with_stdio(bool) (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+|     ->01.04% (32,768B) 0x109E9F: main (in /lab1/old)
+|       
+->02.33% (73,728B) 0x4955863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+| ->02.33% (73,728B) 0x4004B13: call_init (dl-init.c:74)
+|   ->02.33% (73,728B) 0x4004B13: call_init (dl-init.c:26)
+|     ->02.33% (73,728B) 0x4004C23: _dl_init (dl-init.c:121)
+|       ->02.33% (73,728B) 0x401AA77: (below main) (dl-start.S:46)
+|         
+->00.78% (24,576B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 12    126,516,008        3,426,000        2,838,792       587,208            0
+ 13    141,686,174        3,797,360        3,142,632       654,728            0
+ 14    153,828,333        4,093,040        3,384,552       708,488            0
+ 15    168,995,731        4,460,880        3,685,512       775,368            0
+ 16    184,174,040        4,827,752        3,985,680       842,072            0
+ 17    191,760,452        5,010,352        4,135,080       875,272            0
+82.53% (4,135,080B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->78.61% (3,938,472B) 0x10B49F: insertNode(Node*&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) (in /lab1/old)
+| ->78.61% (3,938,472B) 0x10A1A3: main (in /lab1/old)
+|   
+->01.96% (98,304B) 0x49D7ECB: std::basic_filebuf<wchar_t, std::char_traits<wchar_t> >::_M_allocate_internal_buffer() (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+| ->01.96% (98,304B) 0x49D43C3: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+|   ->01.96% (98,304B) in 3 places, all below massif's threshold (1.00%)
+|     
+->01.47% (73,728B) 0x4955863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+| ->01.47% (73,728B) 0x4004B13: call_init (dl-init.c:74)
+|   ->01.47% (73,728B) 0x4004B13: call_init (dl-init.c:26)
+|     ->01.47% (73,728B) 0x4004C23: _dl_init (dl-init.c:121)
+|       ->01.47% (73,728B) 0x401AA77: (below main) (dl-start.S:46)
+|         
+->00.49% (24,576B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 18    202,006,459        5,256,576        4,336,536       920,040            0
+ 19    209,689,549        5,441,024        4,487,448       953,576            0
+ 20    219,934,367        5,686,280        4,688,112       998,168            0
+ 21    230,185,138        5,931,184        4,888,488     1,042,696            0
+ 22    240,433,181        6,175,472        5,088,360     1,087,112            0
+ 23    253,245,345        6,479,952        5,337,480     1,142,472            0
+ 24    266,055,727        6,783,640        5,585,952     1,197,688            0
+ 25    281,426,436        7,147,696        5,883,816     1,263,880            0
+ 26    291,674,008        7,389,608        6,081,744     1,307,864            0
+ 27    301,923,678        7,631,168        6,279,384     1,351,784            0
+ 28    312,175,332        7,872,728        6,477,024     1,395,704            0
+ 29    328,757,677        8,262,304        6,795,768     1,466,536            0
+ 30    337,651,150        8,471,128        6,966,624     1,504,504            0
+ 31    350,988,661        8,783,704        7,222,368     1,561,336            0
+ 32    359,880,538        8,991,560        7,392,432     1,599,128            0
+ 33    581,716,251        8,996,664        7,396,608     1,600,056            0
+82.22% (7,396,608B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->80.03% (7,200,000B) 0x10B49F: insertNode(Node*&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) (in /lab1/old)
+| ->80.03% (7,200,000B) 0x10A1A3: main (in /lab1/old)
+|   
+->01.09% (98,304B) in 2 places, all below massif's threshold (1.00%)
+| 
+->01.09% (98,304B) 0x49D7ECB: std::basic_filebuf<wchar_t, std::char_traits<wchar_t> >::_M_allocate_internal_buffer() (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  ->01.09% (98,304B) 0x49D43C3: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+    ->01.09% (98,304B) in 3 places, all below massif's threshold (1.00%)
+      
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 34    595,055,880        8,463,736        6,960,576     1,503,160            0
+ 35    608,396,722        7,929,488        6,523,464     1,406,024            0
+ 36    617,289,751        7,572,736        6,231,576     1,341,160            0
+ 37    626,181,500        7,215,544        5,939,328     1,276,216            0
+82.31% (5,939,328B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->79.59% (5,742,720B) 0x10B49F: insertNode(Node*&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) (in /lab1/old)
+| ->79.59% (5,742,720B) 0x10A1A3: main (in /lab1/old)
+|   
+->01.36% (98,304B) 0x49D7ECB: std::basic_filebuf<wchar_t, std::char_traits<wchar_t> >::_M_allocate_internal_buffer() (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+| ->01.36% (98,304B) 0x49D43C3: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+|   ->01.36% (98,304B) in 3 places, all below massif's threshold (1.00%)
+|     
+->01.02% (73,728B) 0x4955863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+| ->01.02% (73,728B) 0x4004B13: call_init (dl-init.c:74)
+|   ->01.02% (73,728B) 0x4004B13: call_init (dl-init.c:26)
+|     ->01.02% (73,728B) 0x4004C23: _dl_init (dl-init.c:121)
+|       ->01.02% (73,728B) 0x401AA77: (below main) (dl-start.S:46)
+|         
+->00.34% (24,576B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 38    639,519,666        6,678,480        5,499,912     1,178,568            0
+ 39    648,413,021        6,319,352        5,206,080     1,113,272            0
+ 40    657,306,885        5,959,696        4,911,816     1,047,880            0
+ 41    666,199,202        5,599,424        4,617,048       982,376            0
+ 42    675,092,282        5,238,008        4,321,344       916,664            0
+ 43    688,432,333        4,694,256        3,876,456       817,800            0
+ 44    701,771,181        4,148,304        3,429,768       718,536            0
+ 45    710,664,017        3,781,872        3,129,960       651,912            0
+ 46    719,557,931        3,414,032        2,829,000       585,032            0
+ 47    728,449,451        3,044,608        2,526,744       517,864            0
+ 48    741,785,645        2,485,896        2,069,616       416,280            0
+ 49    759,569,800        1,730,064        1,451,208       278,856            0
+83.88% (1,451,208B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->72.52% (1,254,600B) 0x10B49F: insertNode(Node*&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) (in /lab1/old)
+| ->72.52% (1,254,600B) 0x10A1A3: main (in /lab1/old)
+|   
+->05.68% (98,304B) 0x49D7ECB: std::basic_filebuf<wchar_t, std::char_traits<wchar_t> >::_M_allocate_internal_buffer() (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+| ->05.68% (98,304B) 0x49D43C3: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+|   ->01.89% (32,768B) 0x49704A7: std::ios_base::sync_with_stdio(bool) (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+|   | ->01.89% (32,768B) 0x109E9F: main (in /lab1/old)
+|   |   
+|   ->01.89% (32,768B) 0x49704BF: std::ios_base::sync_with_stdio(bool) (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+|   | ->01.89% (32,768B) 0x109E9F: main (in /lab1/old)
+|   |   
+|   ->01.89% (32,768B) 0x49704D7: std::ios_base::sync_with_stdio(bool) (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+|     ->01.89% (32,768B) 0x109E9F: main (in /lab1/old)
+|       
+->04.26% (73,728B) 0x4955863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+| ->04.26% (73,728B) 0x4004B13: call_init (dl-init.c:74)
+|   ->04.26% (73,728B) 0x4004B13: call_init (dl-init.c:26)
+|     ->04.26% (73,728B) 0x4004C23: _dl_init (dl-init.c:121)
+|       ->04.26% (73,728B) 0x401AA77: (below main) (dl-start.S:46)
+|         
+->01.42% (24,576B) 0x49D625B: std::basic_filebuf<char, std::char_traits<char> >::_M_allocate_internal_buffer() (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  ->01.42% (24,576B) 0x49D4183: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+    ->01.42% (24,576B) in 3 places, all below massif's threshold (1.00%)
+      
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 50    766,875,340        1,414,672        1,193,160       221,512            0
+ 51    774,180,855        1,095,408          931,944       163,464            0
+ 52    781,485,134          770,072          665,760       104,312            0
+ 53    788,790,868          434,176          390,936        43,240            0

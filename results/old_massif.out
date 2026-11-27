@@ -1,0 +1,521 @@
+desc: --massif-out-file=results/old_massif.out
+cmd: ./old
+time_unit: i
+#-----------
+snapshot=0
+#-----------
+time=0
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=1
+#-----------
+time=8687941
+mem_heap_B=372000
+mem_heap_extra_B=39032
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=2
+#-----------
+time=19494094
+mem_heap_B=617088
+mem_heap_extra_B=93496
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=3
+#-----------
+time=30388988
+mem_heap_B=856776
+mem_heap_extra_B=146760
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=4
+#-----------
+time=42254832
+mem_heap_B=1110504
+mem_heap_extra_B=203144
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=5
+#-----------
+time=49809148
+mem_heap_B=1269696
+mem_heap_extra_B=238520
+mem_stacks_B=0
+heap_tree=detailed
+n4: 1269696 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 1073088 0x10B49F: insertNode(Node*&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) (in /lab1/old)
+  n0: 1073088 0x10A1A3: main (in /lab1/old)
+ n1: 98304 0x49D7ECB: std::basic_filebuf<wchar_t, std::char_traits<wchar_t> >::_M_allocate_internal_buffer() (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n3: 98304 0x49D43C3: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+   n1: 32768 0x49704A7: std::ios_base::sync_with_stdio(bool) (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+    n0: 32768 0x109E9F: main (in /lab1/old)
+   n1: 32768 0x49704BF: std::ios_base::sync_with_stdio(bool) (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+    n0: 32768 0x109E9F: main (in /lab1/old)
+   n1: 32768 0x49704D7: std::ios_base::sync_with_stdio(bool) (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+    n0: 32768 0x109E9F: main (in /lab1/old)
+ n1: 73728 0x4955863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x4004B13: call_init (dl-init.c:74)
+   n1: 73728 0x4004B13: call_init (dl-init.c:26)
+    n1: 73728 0x4004C23: _dl_init (dl-init.c:121)
+     n0: 73728 0x401AA77: (below main) (dl-start.S:46)
+ n1: 24576 0x49D625B: std::basic_filebuf<char, std::char_traits<char> >::_M_allocate_internal_buffer() (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 24576 0x49D4183: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+   n0: 24576 in 3 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=6
+#-----------
+time=60548602
+mem_heap_B=1493760
+mem_heap_extra_B=288312
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=7
+#-----------
+time=73001818
+mem_heap_B=1751448
+mem_heap_extra_B=345576
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=8
+#-----------
+time=81216110
+mem_heap_B=1920360
+mem_heap_extra_B=383112
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=9
+#-----------
+time=94904925
+mem_heap_B=2199792
+mem_heap_extra_B=445208
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=10
+#-----------
+time=102208926
+mem_heap_B=2348256
+mem_heap_extra_B=478200
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=11
+#-----------
+time=115891094
+mem_heap_B=2624880
+mem_heap_extra_B=539672
+mem_stacks_B=0
+heap_tree=detailed
+n4: 2624880 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 2428272 0x10B49F: insertNode(Node*&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) (in /lab1/old)
+  n0: 2428272 0x10A1A3: main (in /lab1/old)
+ n1: 98304 0x49D7ECB: std::basic_filebuf<wchar_t, std::char_traits<wchar_t> >::_M_allocate_internal_buffer() (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n3: 98304 0x49D43C3: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+   n1: 32768 0x49704A7: std::ios_base::sync_with_stdio(bool) (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+    n0: 32768 0x109E9F: main (in /lab1/old)
+   n1: 32768 0x49704BF: std::ios_base::sync_with_stdio(bool) (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+    n0: 32768 0x109E9F: main (in /lab1/old)
+   n1: 32768 0x49704D7: std::ios_base::sync_with_stdio(bool) (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+    n0: 32768 0x109E9F: main (in /lab1/old)
+ n1: 73728 0x4955863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x4004B13: call_init (dl-init.c:74)
+   n1: 73728 0x4004B13: call_init (dl-init.c:26)
+    n1: 73728 0x4004C23: _dl_init (dl-init.c:121)
+     n0: 73728 0x401AA77: (below main) (dl-start.S:46)
+ n0: 24576 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=12
+#-----------
+time=126516008
+mem_heap_B=2838792
+mem_heap_extra_B=587208
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=13
+#-----------
+time=141686174
+mem_heap_B=3142632
+mem_heap_extra_B=654728
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=14
+#-----------
+time=153828333
+mem_heap_B=3384552
+mem_heap_extra_B=708488
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=15
+#-----------
+time=168995731
+mem_heap_B=3685512
+mem_heap_extra_B=775368
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=16
+#-----------
+time=184174040
+mem_heap_B=3985680
+mem_heap_extra_B=842072
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=17
+#-----------
+time=191760452
+mem_heap_B=4135080
+mem_heap_extra_B=875272
+mem_stacks_B=0
+heap_tree=detailed
+n4: 4135080 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 3938472 0x10B49F: insertNode(Node*&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) (in /lab1/old)
+  n0: 3938472 0x10A1A3: main (in /lab1/old)
+ n1: 98304 0x49D7ECB: std::basic_filebuf<wchar_t, std::char_traits<wchar_t> >::_M_allocate_internal_buffer() (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 98304 0x49D43C3: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+   n0: 98304 in 3 places, all below massif's threshold (1.00%)
+ n1: 73728 0x4955863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x4004B13: call_init (dl-init.c:74)
+   n1: 73728 0x4004B13: call_init (dl-init.c:26)
+    n1: 73728 0x4004C23: _dl_init (dl-init.c:121)
+     n0: 73728 0x401AA77: (below main) (dl-start.S:46)
+ n0: 24576 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=18
+#-----------
+time=202006459
+mem_heap_B=4336536
+mem_heap_extra_B=920040
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=19
+#-----------
+time=209689549
+mem_heap_B=4487448
+mem_heap_extra_B=953576
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=20
+#-----------
+time=219934367
+mem_heap_B=4688112
+mem_heap_extra_B=998168
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=21
+#-----------
+time=230185138
+mem_heap_B=4888488
+mem_heap_extra_B=1042696
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=22
+#-----------
+time=240433181
+mem_heap_B=5088360
+mem_heap_extra_B=1087112
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=23
+#-----------
+time=253245345
+mem_heap_B=5337480
+mem_heap_extra_B=1142472
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=24
+#-----------
+time=266055727
+mem_heap_B=5585952
+mem_heap_extra_B=1197688
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=25
+#-----------
+time=281426436
+mem_heap_B=5883816
+mem_heap_extra_B=1263880
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=26
+#-----------
+time=291674008
+mem_heap_B=6081744
+mem_heap_extra_B=1307864
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=27
+#-----------
+time=301923678
+mem_heap_B=6279384
+mem_heap_extra_B=1351784
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=28
+#-----------
+time=312175332
+mem_heap_B=6477024
+mem_heap_extra_B=1395704
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=29
+#-----------
+time=328757677
+mem_heap_B=6795768
+mem_heap_extra_B=1466536
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=30
+#-----------
+time=337651150
+mem_heap_B=6966624
+mem_heap_extra_B=1504504
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=31
+#-----------
+time=350988661
+mem_heap_B=7222368
+mem_heap_extra_B=1561336
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=32
+#-----------
+time=359880538
+mem_heap_B=7392432
+mem_heap_extra_B=1599128
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=33
+#-----------
+time=581716251
+mem_heap_B=7396608
+mem_heap_extra_B=1600056
+mem_stacks_B=0
+heap_tree=peak
+n3: 7396608 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 7200000 0x10B49F: insertNode(Node*&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) (in /lab1/old)
+  n0: 7200000 0x10A1A3: main (in /lab1/old)
+ n0: 98304 in 2 places, all below massif's threshold (1.00%)
+ n1: 98304 0x49D7ECB: std::basic_filebuf<wchar_t, std::char_traits<wchar_t> >::_M_allocate_internal_buffer() (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 98304 0x49D43C3: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+   n0: 98304 in 3 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=34
+#-----------
+time=595055880
+mem_heap_B=6960576
+mem_heap_extra_B=1503160
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=35
+#-----------
+time=608396722
+mem_heap_B=6523464
+mem_heap_extra_B=1406024
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=36
+#-----------
+time=617289751
+mem_heap_B=6231576
+mem_heap_extra_B=1341160
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=37
+#-----------
+time=626181500
+mem_heap_B=5939328
+mem_heap_extra_B=1276216
+mem_stacks_B=0
+heap_tree=detailed
+n4: 5939328 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 5742720 0x10B49F: insertNode(Node*&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) (in /lab1/old)
+  n0: 5742720 0x10A1A3: main (in /lab1/old)
+ n1: 98304 0x49D7ECB: std::basic_filebuf<wchar_t, std::char_traits<wchar_t> >::_M_allocate_internal_buffer() (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 98304 0x49D43C3: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+   n0: 98304 in 3 places, all below massif's threshold (1.00%)
+ n1: 73728 0x4955863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x4004B13: call_init (dl-init.c:74)
+   n1: 73728 0x4004B13: call_init (dl-init.c:26)
+    n1: 73728 0x4004C23: _dl_init (dl-init.c:121)
+     n0: 73728 0x401AA77: (below main) (dl-start.S:46)
+ n0: 24576 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=38
+#-----------
+time=639519666
+mem_heap_B=5499912
+mem_heap_extra_B=1178568
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=39
+#-----------
+time=648413021
+mem_heap_B=5206080
+mem_heap_extra_B=1113272
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=40
+#-----------
+time=657306885
+mem_heap_B=4911816
+mem_heap_extra_B=1047880
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=41
+#-----------
+time=666199202
+mem_heap_B=4617048
+mem_heap_extra_B=982376
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=42
+#-----------
+time=675092282
+mem_heap_B=4321344
+mem_heap_extra_B=916664
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=43
+#-----------
+time=688432333
+mem_heap_B=3876456
+mem_heap_extra_B=817800
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=44
+#-----------
+time=701771181
+mem_heap_B=3429768
+mem_heap_extra_B=718536
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=45
+#-----------
+time=710664017
+mem_heap_B=3129960
+mem_heap_extra_B=651912
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=46
+#-----------
+time=719557931
+mem_heap_B=2829000
+mem_heap_extra_B=585032
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=47
+#-----------
+time=728449451
+mem_heap_B=2526744
+mem_heap_extra_B=517864
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=48
+#-----------
+time=741785645
+mem_heap_B=2069616
+mem_heap_extra_B=416280
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=49
+#-----------
+time=759569800
+mem_heap_B=1451208
+mem_heap_extra_B=278856
+mem_stacks_B=0
+heap_tree=detailed
+n4: 1451208 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 1254600 0x10B49F: insertNode(Node*&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) (in /lab1/old)
+  n0: 1254600 0x10A1A3: main (in /lab1/old)
+ n1: 98304 0x49D7ECB: std::basic_filebuf<wchar_t, std::char_traits<wchar_t> >::_M_allocate_internal_buffer() (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n3: 98304 0x49D43C3: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+   n1: 32768 0x49704A7: std::ios_base::sync_with_stdio(bool) (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+    n0: 32768 0x109E9F: main (in /lab1/old)
+   n1: 32768 0x49704BF: std::ios_base::sync_with_stdio(bool) (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+    n0: 32768 0x109E9F: main (in /lab1/old)
+   n1: 32768 0x49704D7: std::ios_base::sync_with_stdio(bool) (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+    n0: 32768 0x109E9F: main (in /lab1/old)
+ n1: 73728 0x4955863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x4004B13: call_init (dl-init.c:74)
+   n1: 73728 0x4004B13: call_init (dl-init.c:26)
+    n1: 73728 0x4004C23: _dl_init (dl-init.c:121)
+     n0: 73728 0x401AA77: (below main) (dl-start.S:46)
+ n1: 24576 0x49D625B: std::basic_filebuf<char, std::char_traits<char> >::_M_allocate_internal_buffer() (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 24576 0x49D4183: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+   n0: 24576 in 3 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=50
+#-----------
+time=766875340
+mem_heap_B=1193160
+mem_heap_extra_B=221512
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=51
+#-----------
+time=774180855
+mem_heap_B=931944
+mem_heap_extra_B=163464
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=52
+#-----------
+time=781485134
+mem_heap_B=665760
+mem_heap_extra_B=104312
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=53
+#-----------
+time=788790868
+mem_heap_B=390936
+mem_heap_extra_B=43240
+mem_stacks_B=0
+heap_tree=empty

@@ -1,0 +1,10 @@
+OK
+OK
+OK
+OK: 10
+OK: 20
+Exist
+OK
+NoSuchWord
+NoSuchWord
+OK: 30

@@ -1,0 +1,12 @@
+TEST: 10000 elements
+OLD: 0.02 sec, 3812 KB
+NEW: 0.01 sec, 3800 KB
+Files results/old_10000.txt and results/new_10000.txt are identical
+TEST: 100000 elements
+OLD: 0.11 sec, 10852 KB
+NEW: 0.09 sec, 10724 KB
+Files results/old_100000.txt and results/new_100000.txt are identical
+TEST: 1000000 elements
+OLD: 2.21 sec, 80868 KB
+NEW: 2.02 sec, 80868 KB
+Files results/old_1000000.txt and results/new_1000000.txt are identical

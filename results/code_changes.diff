@@ -1,0 +1,468 @@
+--- old.cpp	2026-11-27 20:34:05.848711582 +0300
++++ new.cpp	2026-11-27 20:29:22.791073499 +0300
+@@ -31,15 +31,11 @@
+ void rotateLeft(Node*& root, Node* p) {
+     Node* q = p->right;
+     p->right = q->left;
+-    if (q->left != nullptr)
+-        q->left->parent = p;
++    if (q->left) q->left->parent = p;
+     q->parent = p->parent;
+-    if (p->parent == nullptr)
+-        root = q;
+-    else if (p == p->parent->left)
+-        p->parent->left = q;
+-    else
+-        p->parent->right = q;
++    if (!p->parent) root = q;
++    else if (p == p->parent->left) p->parent->left = q;
++    else p->parent->right = q;
+     q->left = p;
+     p->parent = q;
+ }
+@@ -47,210 +43,146 @@
+ void rotateRight(Node*& root, Node* p) {
+     Node* q = p->left;
+     p->left = q->right;
+-    if (q->right != nullptr)
+-        q->right->parent = p;
++    if (q->right) q->right->parent = p;
+     q->parent = p->parent;
+-    if (p->parent == nullptr)
+-        root = q;
+-    else if (p == p->parent->left)
+-        p->parent->left = q;
+-    else
+-        p->parent->right = q;
++    if (!p->parent) root = q;
++    else if (p == p->parent->left) p->parent->left = q;
++    else p->parent->right = q;
+     q->right = p;
+     p->parent = q;
+ }
+ 
+ Node* findNode(Node* p, const string& key) {
+     while (p != nullptr) {
+-        if (key == p->key)
+-            return p;
+-        if (key < p->key)
+-            p = p->left;
+-        else
+-            p = p->right;
++        if (key == p->key) return p;
++        if (key < p->key) p = p->left;
++        else p = p->right;
+     }
+     return nullptr;
+ }
+ 
+ void fixInsert(Node*& root, Node* p) {
+-    while (p != root && isRed(p->parent)) {
+-        Node* parent = p->parent;
+-        Node* grandparent = parent->parent;
+-        if (parent == grandparent->left) {
+-            Node* uncle = grandparent->right;
+-            if (isRed(uncle)) {
+-                parent->red = false;
+-                uncle->red = false;
+-                grandparent->red = true;
+-                p = grandparent;
+-            } else {
+-                if (p == parent->right) {
+-                    p = parent;
+-                    rotateLeft(root, p);
+-                    parent = p->parent;
+-                    grandparent = parent->parent;
+-                }
+-                parent->red = false;
+-                grandparent->red = true;
+-                rotateRight(root, grandparent);
+-            }
++    while (isRed(p->parent)) {
++        Node* par = p->parent;
++        Node* grand = par->parent;
++        bool left = (par == grand->left);
++        Node* uncle = left ? grand->right : grand->left;
++        if (isRed(uncle)) {
++            par->red = false;
++            uncle->red = false;
++            grand->red = true;
++            p = grand;
+         } else {
+-            Node* uncle = grandparent->left;
+-            if (isRed(uncle)) {
+-                parent->red = false;
+-                uncle->red = false;
+-                grandparent->red = true;
+-                p = grandparent;
+-            } else {
+-                if (p == parent->left) {
+-                    p = parent;
+-                    rotateRight(root, p);
+-                    parent = p->parent;
+-                    grandparent = parent->parent;
+-                }
+-                parent->red = false;
+-                grandparent->red = true;
+-                rotateLeft(root, grandparent);
++            if (left && p == par->right) {
++                p = par;
++                rotateLeft(root, p);
++            } else if (!left && p == par->left) {
++                p = par;
++                rotateRight(root, p);
+             }
++            par = p->parent;
++            grand = par->parent;
++            par->red = false;
++            grand->red = true;
++            if (left) rotateRight(root, grand);
++            else rotateLeft(root, grand);
+         }
+     }
+     root->red = false;
+ }
+ 
+-void insertNode(Node*& root, const string& key, uint64_t value) {
+-    Node* parent = nullptr;
+-    Node* current = root;
+-    while (current != nullptr) {
+-        parent = current;
+-        if (key < current->key)
+-            current = current->left;
+-        else if (key > current->key)
+-            current = current->right;
+-        else
+-            return;
++bool insertNode(Node*& root, const string& key, uint64_t value) {
++    Node* par = nullptr;
++    Node* cur = root;
++    while (cur) {
++        par = cur;
++        if (key == cur->key) return false;
++        if (key < cur->key) cur = cur->left;
++        else cur = cur->right;
+     }
+     Node* p = new Node(key, value);
+-    p->parent = parent;
+-    if (parent == nullptr)
+-        root = p;
+-    else if (key < parent->key)
+-        parent->left = p;
+-    else
+-        parent->right = p;
++    p->parent = par;
++    if (!par) root = p;
++    else if (key < par->key) par->left = p;
++    else par->right = p;
+     fixInsert(root, p);
++    return true;
+ }
+ 
+ Node* findMin(Node* p) {
+-    while (p->left != nullptr)
+-        p = p->left;
++    while (p->left) p = p->left;
+     return p;
+ }
+ 
+-void transplant(Node*& root, Node* p, Node* q) {
+-    if (p->parent == nullptr)
+-        root = q;
+-    else if (p == p->parent->left)
+-        p->parent->left = q;
+-    else
+-        p->parent->right = q;
+-    if (q != nullptr)
+-        q->parent = p->parent;
+-}
+-
+-void fixRemove(Node*& root, Node* p, Node* parent) {
++void fixRemove(Node*& root, Node* p, Node* par) {
+     while (p != root && !isRed(p)) {
+-        if (p == parent->left) {
+-            Node* brother = parent->right;
+-            if (isRed(brother)) {
+-                brother->red = false;
+-                parent->red = true;
+-                rotateLeft(root, parent);
+-                brother = parent->right;
+-            }
+-            if (brother == nullptr ||
+-                (!isRed(brother->left) &&
+-                 !isRed(brother->right))) {
+-                if (brother != nullptr)
+-                    brother->red = true;
+-                p = parent;
+-                parent = p->parent;
+-            } else {
+-                if (!isRed(brother->right)) {
+-                    if (brother->left != nullptr)
+-                        brother->left->red = false;
+-                    brother->red = true;
+-                    rotateRight(root, brother);
+-                    brother = parent->right;
+-                }
+-                brother->red = parent->red;
+-                parent->red = false;
+-                if (brother->right != nullptr)
+-                    brother->right->red = false;
+-                rotateLeft(root, parent);
+-                p = root;
+-            }
++        bool left = (p == par->left);
++        Node* brother = left ? par->right : par->left;
++        if (isRed(brother)) {
++            brother->red = false;
++            par->red = true;
++            if (left) rotateLeft(root, par);
++            else rotateRight(root, par);
++            brother = left ? par->right : par->left;
++        }
++        Node* near = nullptr;
++        Node* far = nullptr;
++        if (brother) {
++            near = left ? brother->left : brother->right;
++            far = left ? brother->right : brother->left;
++        }
++        if (!isRed(near) && !isRed(far)) {
++            if (brother) brother->red = true;
++            p = par;
++            par = p->parent;
+         } else {
+-            Node* brother = parent->left;
+-            if (isRed(brother)) {
+-                brother->red = false;
+-                parent->red = true;
+-                rotateRight(root, parent);
+-                brother = parent->left;
+-            }
+-            if (brother == nullptr ||
+-                (!isRed(brother->left) &&
+-                 !isRed(brother->right))) {
+-                if (brother != nullptr)
+-                    brother->red = true;
+-                p = parent;
+-                parent = p->parent;
+-            } else {
+-                if (!isRed(brother->left)) {
+-                    if (brother->right != nullptr)
+-                        brother->right->red = false;
+-                    brother->red = true;
+-                    rotateLeft(root, brother);
+-                    brother = parent->left;
+-                }
+-                brother->red = parent->red;
+-                parent->red = false;
+-                if (brother->left != nullptr)
+-                    brother->left->red = false;
+-                rotateRight(root, parent);
+-                p = root;
++            if (!isRed(far)) {
++                near->red = false;
++                brother->red = true;
++                if (left) rotateRight(root, brother);
++                else rotateLeft(root, brother);
++                brother = left ? par->right : par->left;
++                far = left ? brother->right : brother->left;
+             }
++            brother->red = par->red;
++            par->red = false;
++            if (far) far->red = false;
++            if (left) rotateLeft(root, par);
++            else rotateRight(root, par);
++            p = root;
+         }
+     }
+-    if (p != nullptr)
+-        p->red = false;
++    if (p) p->red = false;
+ }
+ 
+-void removeNode(Node*& root, Node* p) {
+-    if (p->left != nullptr && p->right != nullptr) {
++bool removeNode(Node*& root, const string& key) {
++    Node* p = findNode(root, key);
++    if (!p) return false;
++    if (p->left && p->right) {
+         Node* q = findMin(p->right);
+         p->key.swap(q->key);
+         p->value = q->value;
+         p = q;
+     }
+-    Node* child;
+-    if (p->left != nullptr)
+-        child = p->left;
+-    else
+-        child = p->right;
+-    Node* parent = p->parent;
++    Node* child = p->left ? p->left : p->right;
++    Node* par = p->parent;
+     bool wasRed = p->red;
+-    transplant(root, p, child);
++    if (!par) root = child;
++    else if (p == par->left) par->left = child;
++    else par->right = child;
++    if (child) child->parent = par;
+     delete p;
+-    if (!wasRed)
+-        fixRemove(root, child, parent);
++    if (!wasRed) fixRemove(root, child, par);
++    return true;
+ }
++
+ void clearTree(Node* p) {
+-    if (p == nullptr)
+-        return;
++    if (!p) return;
+     clearTree(p->left);
+     clearTree(p->right);
+     delete p;
+ }
++
+ void toLowerCase(string& s) {
+     for (char& c : s) {
+         if (c >= 'A' && c <= 'Z')
+@@ -259,58 +191,46 @@
+ }
+ 
+ uint64_t countNodes(Node* p) {
+-    if (p == nullptr)
+-        return 0;
++    if (!p) return 0;
+     return 1 + countNodes(p->left) + countNodes(p->right);
+ }
+ 
+ void saveNodes(Node* p, ofstream& file) {
+-    if (p == nullptr)
+-        return;
++    if (!p) return;
+     uint16_t len = p->key.size();
+     file.write((char*)&len, sizeof(len));
+     file.write(p->key.data(), len);
+     file.write((char*)&p->value, sizeof(p->value));
+-    if (!file)
+-        throw runtime_error("Cannot write file");
++    if (!file) throw runtime_error("Cannot write file");
+     saveNodes(p->left, file);
+     saveNodes(p->right, file);
+ }
+ 
+ void saveTree(Node* root, const string& path) {
+     ofstream file(path, ios::binary);
+-    if (!file)
+-        throw runtime_error("Cannot open file");
++    if (!file) throw runtime_error("Cannot open file");
+     file.write("RBT1", 4);
+     uint64_t count = countNodes(root);
+     file.write((char*)&count, sizeof(count));
+-    if (!file)
+-        throw runtime_error("Cannot write file");
++    if (!file) throw runtime_error("Cannot write file");
+     saveNodes(root, file);
+     file.close();
+-    if (!file)
+-        throw runtime_error("Cannot finish writing file");
++    if (!file) throw runtime_error("Cannot finish writing file");
+ }
+ 
+ Node* loadTree(const string& path) {
+     error_code ec;
+     bool exists = filesystem::exists(path, ec);
+-    if (ec)
+-        throw runtime_error(ec.message());
+-    if (!exists)
+-        return nullptr;
++    if (ec) throw runtime_error(ec.message());
++    if (!exists) return nullptr;
+     ifstream file(path, ios::binary);
+-    if (!file)
+-        throw runtime_error("Cannot open file");
++    if (!file) throw runtime_error("Cannot open file");
+     if (file.peek() == EOF) {
+-        if (file.bad())
+-            throw runtime_error("Cannot read file");
++        if (file.bad()) throw runtime_error("Cannot read file");
+         return nullptr;
+     }
+     char magic[4];
+-    if (!file.read(magic, 4))
+-        throw runtime_error("Invalid file");
+-    if (string(magic, 4) != "RBT1")
++    if (!file.read(magic, 4) || string(magic, 4) != "RBT1")
+         throw runtime_error("Invalid file");
+     uint64_t count;
+     if (!file.read((char*)&count, sizeof(count)))
+@@ -333,9 +253,8 @@
+             uint64_t value;
+             if (!file.read((char*)&value, sizeof(value)))
+                 throw runtime_error("Invalid file");
+-            if (findNode(root, key))
++            if (!insertNode(root, key, value))
+                 throw runtime_error("Invalid file");
+-            insertNode(root, key, value);
+         }
+         if (file.peek() != EOF || file.bad())
+             throw runtime_error("Invalid file");
+@@ -345,6 +264,7 @@
+     }
+     return root;
+ }
++
+ int main() {
+     ios::sync_with_stdio(false);
+     cin.tie(nullptr);
+@@ -355,31 +275,23 @@
+             if (command == "+") {
+                 string key;
+                 uint64_t value;
+-                if (!(cin >> key >> value))
+-                    break;
++                if (!(cin >> key >> value)) break;
+                 toLowerCase(key);
+-                if (findNode(root, key)) {
+-                    cout << "Exist\n";
+-                } else {
+-                    insertNode(root, key, value);
++                if (insertNode(root, key, value))
+                     cout << "OK\n";
+-                }
++                else
++                    cout << "Exist\n";
+             } else if (command == "-") {
+                 string key;
+-                if (!(cin >> key))
+-                    break;
++                if (!(cin >> key)) break;
+                 toLowerCase(key);
+-                Node* p = findNode(root, key);
+-                if (p == nullptr) {
+-                    cout << "NoSuchWord\n";
+-                } else {
+-                    removeNode(root, p);
++                if (removeNode(root, key))
+                     cout << "OK\n";
+-                }
++                else
++                    cout << "NoSuchWord\n";
+             } else if (command == "!") {
+                 string action, path;
+-                if (!(cin >> action >> path))
+-                    break;
++                if (!(cin >> action >> path)) break;
+                 if (action == "Save") {
+                     saveTree(root, path);
+                     cout << "OK\n";
+@@ -392,10 +304,8 @@
+             } else {
+                 toLowerCase(command);
+                 Node* p = findNode(root, command);
+-                if (p)
+-                    cout << "OK: " << p->value << '\n';
+-                else
+-                    cout << "NoSuchWord\n";
++                if (p) cout << "OK: " << p->value << '\n';
++                else cout << "NoSuchWord\n";
+             }
+         } catch (const bad_alloc&) {
+             cout << "ERROR: Not enough memory\n";
